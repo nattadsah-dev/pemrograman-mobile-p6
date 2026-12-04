@@ -35,8 +35,4 @@ responsif (360–1280 dp) dan navigasi adaptif memakai go_router.
 (Tempel gambar di sini.)
 
 ## Cara Menjalankan
-
-```bash
-flutter pub get
 flutter run -d chrome
-```
