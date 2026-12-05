@@ -1,6 +1,6 @@
 # Wisata Sumatera Utara (Tugas Rutin 6)
 
-Nama: ____  | NIM: ____  | Mata kuliah: Pemrograman Mobile, Pertemuan 6
+Nama: Natasha Patricia Nainggolan  | NIM: 4243550006  | Mata kuliah: Pemrograman Mobile, Pertemuan 6
 
 Aplikasi Flutter katalog 8 destinasi wisata Sumatera Utara dengan layout
 responsif (360–1280 dp) dan navigasi adaptif memakai go_router.
@@ -16,23 +16,9 @@ responsif (360–1280 dp) dan navigasi adaptif memakai go_router.
 
 ## Keputusan Responsif
 
-| Keputusan | Aturan | Alasan |
-|---|---|---|
-| Jumlah kolom grid | < 600 dp → 2, < 900 dp → 3, lainnya → 4 | Memakai `LayoutBuilder` agar yang diukur adalah lebar area grid yang sebenarnya, bukan lebar layar. Saat rail tampil, area grid sudah berkurang sehingga kolom tidak kesempitan. |
-| Tinggi kartu | `mainAxisExtent: 220` (tetap) | Rasio tetap berisiko overflow saat jumlah kolom berubah. Tinggi tetap menjaga isi kartu aman di semua lebar. |
-| Navigasi | < 840 dp → NavigationBar, ≥ 840 dp → NavigationRail | Memakai `MediaQuery` karena yang diputuskan adalah lebar layar penuh. Bar bawah mudah dijangkau ibu jari di layar kecil, sedangkan layar lebar punya ruang horizontal untuk rail di sisi kiri. |
-| Layout detail | < 700 dp → satu kolom, ≥ 700 dp → dua kolom (gambar kiri, info kanan) | Di layar sempit, dua kolom membuat teks terlalu sempit. Di layar lebar, satu kolom membuat gambar terlalu lebar dan info terlalu jauh di bawah. |
-| Stack | Gambar hero berisi gradien, ikon, chip kategori, dan judul | Chip dan judul perlu ditumpuk di atas gambar, yang tepat dikerjakan dengan `Stack` dan `Positioned`. |
-| Bebas overflow | Teks pakai `maxLines` + `ellipsis`, konten panjang dibungkus `SingleChildScrollView`, halaman Tentang dibatasi `ConstrainedBox` | Mencegah garis overflow di rentang 360–1280 dp. |
-
-## Tangkapan Layar
-
-1. 360 dp: NavigationBar, grid 2 kolom
-2. 720 dp: NavigationBar, grid 3 kolom
-3. 1280 dp: NavigationRail, grid 4 kolom
-4. Halaman detail (sempit atau lebar)
-
-(Tempel gambar di sini.)
+Keputusan responsif pada aplikasi disesuaikan dengan lebar layar agar tampilan tetap nyaman di berbagai ukuran perangkat. Jumlah kolom grid diatur menggunakan LayoutBuilder yaitu dua kolom untuk lebar di bawah 600dp, tiga kolom untuk lebar dibawah 900dp, dan empat kolom untuk tiga ukuran di atasnya. Pendekatan ini digunakan agar perhitungan mengikuti lebar area grid yang sebenarnya. Tinggi kartu ditetapkan sebesar 200dp untuk menjaga konsistensi tampilan dan mencegah konten mengalami overflow ketika jumlah kolom berubah.
+Di bagian navigasi, aplikasi menggunakan NavigatorBar untuk layar dengan lebar dibawah 840dp dan NavigationRail untuk layar yang lebih lebar. Pengaturan ini mempertimbangkan kenyamanan penggunaan pada layar kecil serta ketersediaan ruang horizontal pada layar besar. Sementara itu, halaman detail menggunakan satu kolom untuk layar di bawah 700dp dan dua kolom untuk layar 700dp ke atas dengan gambar di sebelah kiri dan informasi di sebelah kanan. Komponen Stack dan Positioned juga diterapkan untuk menampilkan gradien, iko, chip kategori, serta judul di atas gambar utama.
+Untuk mencegah terjadinya overflow, teks dibatasi menggunakan maxLines dan ellipsis, sedangkan konten yang panjang dibungkus dengan SingleChildScrollView. Selain itu, halaman Tentang menggunakan ConstainedBox untuk membatasi lebar konten. Seluruh pengaturan tersebut bertujuan menjaga tampilan aplikasi tetap responsif dan rapi pada rentang ukuran layar 360-1280dp.
 
 ## Cara Menjalankan
 flutter run -d chrome
