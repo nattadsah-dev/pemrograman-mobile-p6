@@ -1,6 +1,8 @@
 # Wisata Sumatera Utara (Tugas Rutin 6)
 
-Nama: Natasha Patricia Nainggolan  | NIM: 4243550006  | Mata kuliah: Pemrograman Mobile, Pertemuan 6
+Nama  : Natasha Patricia Nainggolan
+NIM   : 4243550006
+Kelas  : PSIK 24 C
 
 Aplikasi Flutter katalog 8 destinasi wisata Sumatera Utara dengan layout
 responsif (360–1280 dp) dan navigasi adaptif memakai go_router.
